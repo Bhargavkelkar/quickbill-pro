@@ -1,0 +1,1364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBill Pro X</title>
+
+<style>
+:root {
+    --bg:#0b1020;
+    --panel:#141c30;
+    --panel2:#1b2640;
+    --text:#f4f7ff;
+    --muted:#91a0bb;
+    --accent:#6488ff;
+    --border:#293653;
+    --green:#28c994;
+    --red:#ff657d;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+    border:0;
+    border-radius:9px;
+    padding:11px 16px;
+    color:white;
+    background:var(--accent);
+    font-weight:bold;
+}
+
+button:hover {
+    opacity:.85;
+}
+
+input,select {
+    width:100%;
+    padding:11px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+}
+
+input:focus,select:focus {
+    border-color:var(--accent);
+}
+
+label {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.field {
+    margin-bottom:16px;
+}
+
+.app {
+    display:grid;
+    grid-template-columns:245px 1fr;
+    min-height:100vh;
+}
+
+.sidebar {
+    background:#10182a;
+    border-right:1px solid var(--border);
+    padding:25px 16px;
+}
+
+.sidebar-footer {
+    margin-top:50px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:900;
+    margin-bottom:35px;
+}
+
+.logo span {
+    color:var(--accent);
+}
+
+.nav-title {
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:2px;
+    margin:22px 10px 10px;
+}
+
+.nav {
+    width:100%;
+    background:transparent;
+    text-align:left;
+    color:var(--muted);
+    margin:3px 0;
+}
+
+.nav.active {
+    background:var(--panel2);
+    color:white;
+}
+
+.main {
+    padding:28px;
+    min-width:0;
+}
+
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.topbar p {
+    color:var(--muted);
+    margin-top:7px;
+}
+
+.top-actions {
+    display:flex;
+    gap:9px;
+}
+
+.page {
+    display:none;
+}
+
+.page.active {
+    display:block;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.stat {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+}
+
+.stat small {
+    color:var(--muted);
+}
+
+.stat h2 {
+    font-size:27px;
+    margin-top:12px;
+}
+
+.green {
+    color:var(--green);
+}
+
+.blue {
+    color:var(--accent);
+}
+
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:22px;
+    margin-bottom:20px;
+}
+
+.card h3 {
+    margin-bottom:20px;
+}
+
+.grid2 {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.section-heading {
+    margin:25px 0 15px;
+    font-size:15px;
+}
+
+.table-wrap {
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:570px;
+}
+
+th,td {
+    text-align:left;
+    padding:13px 10px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+th {
+    color:var(--muted);
+}
+
+td input {
+    min-width:75px;
+}
+
+.remove {
+    background:#4a2030;
+    color:#ff8a9c;
+    padding:8px 11px;
+}
+
+.secondary {
+    background:var(--panel2);
+    border:1px solid var(--border);
+}
+
+.danger {
+    background:#8b263c;
+}
+
+.totals {
+    margin-left:auto;
+    max-width:340px;
+}
+
+.total-line {
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    color:var(--muted);
+}
+
+.total-line.final {
+    border-top:1px solid var(--border);
+    color:var(--text);
+    font-size:20px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.history-search {
+    margin-bottom:15px;
+    max-width:400px;
+}
+
+.empty {
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+}
+
+.badge {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#143d34;
+    color:var(--green);
+    font-size:11px;
+}
+
+#toast {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#243456;
+    padding:14px 20px;
+    border-radius:10px;
+    display:none;
+    z-index:20;
+}
+
+.settings-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+body.light {
+    --bg:#edf1f8;
+    --panel:#ffffff;
+    --panel2:#e6ebf5;
+    --text:#17213a;
+    --muted:#69768d;
+    --border:#d5ddea;
+}
+
+body.light .sidebar {
+    background:#f7f9fd;
+}
+
+@media(max-width:900px) {
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .app {
+        grid-template-columns:1fr;
+    }
+
+    .sidebar {
+        padding:15px;
+    }
+
+    .logo {
+        margin-bottom:15px;
+    }
+
+    .nav-title {
+        display:none;
+    }
+
+    .sidebar nav {
+        display:flex;
+        flex-wrap:wrap;
+        gap:5px;
+    }
+
+    .nav {
+        width:auto;
+        padding:9px;
+    }
+
+    .main {
+        padding:15px;
+    }
+
+    .grid2,.form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .topbar {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+
+@media print {
+    body {
+        background:white!important;
+        color:black!important;
+    }
+
+    .sidebar,.topbar,.no-print,
+    .stats,#dashboard,#history,#settings {
+        display:none!important;
+    }
+
+    .app {
+        display:block;
+    }
+
+    .main {
+        padding:0;
+    }
+
+    #invoice {
+        display:block!important;
+        background:white!important;
+        color:black!important;
+        border:0!important;
+    }
+
+    #invoice input {
+        color:black!important;
+        border:0!important;
+        background:white!important;
+        padding:2px!important;
+    }
+
+    #invoice label {
+        color:#555!important;
+    }
+
+    #invoice .card {
+        background:white!important;
+        color:black!important;
+        border:0!important;
+    }
+
+    #invoice table th,
+    #invoice table td {
+        color:black!important;
+        border-color:#ddd!important;
+    }
+
+    #invoice .total-line {
+        color:black!important;
+    }
+
+    #invoice .remove,
+    #invoice .actions,
+    #invoice .no-print {
+        display:none!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <div class="logo">QUICK<span>BILL</span>span> X</div>
+
+    <nav>
+        <div class="nav-title">WORKSPACE</div>
+        <button type="button" class="nav active" data-page="dashboard">▦ Dashboard</button>
+        <button type="button" class="nav" data-page="invoice">＋ Create Invoice</button>
+        <button type="button" class="nav" data-page="history">◷ Invoice History</button>
+
+        <div class="nav-title">PREFERENCES</div>
+        <button type="button" class="nav" data-page="settings">⚙ Settings</button>
+    </nav>
+
+    <div class="sidebar-footer">
+        QUICKBILL PRO X<br>
+        Version 1.0.0
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Your business overview</p>
+    </div>
+    <div class="top-actions">
+        <button type="button" class="secondary" onclick="toggleTheme()">◐ Theme</button>
+        <button type="button" onclick="newInvoice()">＋ New Invoice</button>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="stats">
+        <div class="stat">
+            <small>Total invoices</small>
+            <h2 id="statInvoices">0</h2>
+        </div>
+        <div class="stat">
+            <small>Total revenue</small>
+            <h2 class="green" id="statRevenue">₹0</h2>
+        </div>
+        <div class="stat">
+            <small>Average invoice</small>
+            <h2 id="statAverage">₹0</h2>
+        </div>
+        <div class="stat">
+            <small>Last invoice</small>
+            <h2 class="blue" id="statLast">None</h2>
+        </div>
+    </div>
+
+    <div class="grid2">
+        <div class="card">
+            <h3>Welcome to QuickBill</h3>
+            <p class="welcome-copy">
+                Create professional invoices, calculate GST,
+                manage your records and keep your billing organised.
+            </p>
+            <br>
+            <button onclick="newInvoice()">Create your first invoice</button>
+        </div>
+
+        <div class="card">
+            <h3>Quick statistics</h3>
+            <div class="total-line">
+                <span>Saved invoices</span>
+                <strong id="quickSaved">0</strong>
+            </div>
+            <div class="total-line">
+                <span>Stored locally</span>
+                <strong class="green">Enabled</strong>
+            </div>
+            <div class="total-line">
+                <span>Currency</span>
+                <strong>INR ₹</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Recent invoices</h3>
+        <div id="recentInvoices"></div>
+    </div>div>
+</section>
+
+<!-- INVOICE EDITOR -->
+
+<section class="page" id="invoice">
+
+    <div class="card">
+        <h3>Invoice information</h3>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Invoice number</label>
+                <input id="invoiceNumber">
+            </div>
+            <div class="field">
+                <label>Invoice date</label>
+                <input id="invoiceDate" type="date">
+            </div>
+        </div>
+    </div>
+
+    <div class="grid2">
+        <div class="card">
+            <h3>Your business</h3>
+
+            <div class="field">
+                <label>Business name</label>
+                <input id="businessName" placeholder="Your business name">
+            </div>
+
+            <div class="field">
+                <label>Business address</label>
+                <input id="businessAddress" placeholder="Business address">
+            </div>
+
+            <div class="field">
+                <label>GSTIN (optional)</label>
+                <input id="businessGST" placeholder="GST identification number">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input id="businessEmail" placeholder="business@example.com">
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Customer information</h3>
+
+            <div class="field">
+                <label>Customer name</label>
+                <input id="customerName" placeholder="Customer name">
+            </div>
+
+            <div class="field">
+                <label>Customer address</label>
+                <input id="customerAddress" placeholder="Customer address">
+            </div>
+
+            <div class="field">
+                <label>Customer GSTIN (optional)</label>
+                <input id="customerGST" placeholder="Customer GSTIN">
+            </div>
+
+            <div class="field">
+                <label>Customer email</label>
+                <input id="customerEmail" placeholder="customer@example.com">
+            </div>div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Products and services</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item description</th>
+                        <th>Quantity</th>
+                        <th>Price (₹)</th>
+                        <th>Amount (₹)</th>
+                        <th></th>
+                    </tr>
+                </thead>thead>
+                <tbody id="itemRows"></tbody>
+            </table>
+        </div>
+
+        <br>
+        <button class="secondary no-print" onclick="addItem()">＋ Add item</button>
+    </div>
+
+    <div class="card">
+        <h3>Tax and discount</h3>h3>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>GST percentage</label>
+                <select id="gstRate" onchange="calculate()">
+                    <option value="0">0%</option>
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Discount amount (₹)</label>
+                <input type="number" id="discount" min="0" value="0" oninput="calculate()">
+            </div>
+        </div>
+
+        <div class="totals">
+            <div class="total-line">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0.00</strong>strong>
+            </div>
+            <div class="total-line">
+                <span>Discount</span>
+                <strong id="discountTotal">₹0.00</strong>
+            </div>
+            <div class="total-line">
+                <span>Taxable amount</span>
+                <strong id="taxable">₹0.00</strong>
+            </div>
+            <div class="total-line">
+                <span>GST</span>span>
+                <strong id="gstTotal">₹0.00</strong>
+            </div>
+            <div class="total-line final">
+                <span>Total</span>
+                <strong id="grandTotal">₹0.00</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Additional notes</h3>
+        <textarea id="notes" rows="3"
+        style="width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px"
+        placeholder="Payment instructions or additional notes"></textarea>
+
+        <div class="actions no-print">
+            <button onclick="saveInvoice()">Save invoice</button>
+            <button class="secondary" onclick="printInvoice()">Print / Save PDF</button>
+            <button class="secondary" onclick="newInvoice()">Clear form</button>button>
+        </div>
+    </div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="page" id="history">
+
+    <div class="card">
+        <h3>Invoice history</h3>
+
+        <input class="history-search" id="historySearch"
+        placeholder="Search invoice number or customer..."
+        oninput="renderHistory()">
+
+        <div id="historyList"></div>
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+    <div class="card">
+        <h3>Application settings</h3>
+
+        <div class="settings-row">
+            <div>
+                <strong>Dark / light theme</strong>
+                <p style="color:var(--muted);margin-top:5px">
+                    Change application appearance
+                </p>
+            </div>
+            <button class="secondary" onclick="toggleTheme()">Toggle theme</button>
+        </div>div>
+
+        <div class="settings-row">
+            <div>
+                <strong>Export backup</strong>
+                <p style="color:var(--muted);margin-top:5px">
+                    Download all saved invoices as JSON
+                </p>
+            </div>
+            <button onclick="exportBackup()">Export</button>
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <strong>Import backup</strong>
+                <p style="color:var(--muted);margin-top:5px">
+                    Restore a previous JSON backup
+                </p>
+            </div>div>
+            <button class="secondary" onclick="document.getElementById('backupFile').click()">Import</button>button>
+            <input id="backupFile" type="file" accept=".json,application/json"
+            style="display:none" onchange="importBackup(event)">
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <strong>Delete all invoice history</strong>
+                <p style="color:var(--muted);margin-top:5px">
+                    Permanently clear local records
+                </p>
+            </div>
+            <button class="danger" onclick="clearHistory()">Clear data</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>About QuickBill Pro X</h3>
+        <p style="color:var(--muted);line-height:1.9">
+            QuickBill Pro X is a browser-based invoice management
+            application designed for small businesses and freelancers.
+            <br><br>
+            Version: 1.0.0<br>
+            Storage: Browser LocalStorage<br>
+            Currency: Indian Rupee (INR)<br>
+            Built with HTML, CSS and JavaScript.
+        </p>
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+/* ==========================================
+   QUICKBILL PRO X
+   APPLICATION DATA
+========================================== */
+
+const STORAGE_KEY = "quickbill_pro_x_invoices";
+const SETTINGS_KEY = "quickbill_pro_x_settings";
+
+let invoices = loadInvoices();
+let editingId = null;
+let itemCounter = 0;
+
+function loadInvoices() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveDatabase() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(invoices));
+}
+
+function money(value) {
+    return new Intl.NumberFormat("en-IN", {
+        style:"currency",
+        currency:"INR"
+    }).format(Number(value) || 0);
+}
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 2600);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[character]);
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+document.querySelectorAll(".nav").forEach(button => {
+    button.addEventListener("click", () => {
+        openPage(button.dataset.page);
+    });
+});
+
+function openPage(page) {
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === page);
+    });
+
+    const names = {
+        dashboard:["Dashboard","Your business overview"],
+        invoice:["Create invoice","Prepare a new invoice"],
+        history:["Invoice history","Your saved billing records"],
+        settings:["Settings","Manage application preferences"]
+    };
+
+    document.getElementById("pageTitle").textContent = names[page][0];
+    document.getElementById("pageSubtitle").textContent = names[page][1];
+
+    if(page === "dashboard") renderDashboard();
+    if(page === "history") renderHistory();
+}
+
+/* ==========================================
+   INVOICE ITEM MANAGEMENT
+========================================== */
+
+function addItem(description="", quantity=1, price=0) {
+    itemCounter++;
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>
+            <input class="item-name" placeholder="Product or service"
+            value="${escapeHTML(description)}">
+        </td>
+        <td>
+            <input class="item-quantity" type="number"
+            min="0" step="1" value="${quantity}">
+        </td>
+        <td>
+            <input class="item-price" type="number"
+            min="0" step="0.01" value="${price}">
+        </td>
+        <td class="item-amount">₹0.00</td>
+        <td>
+            <button class="remove no-print" onclick="removeItem(this)">×</button>
+        </td>
+    `;
+
+    row.querySelectorAll("input").forEach(input => {
+        input.addEventListener("input", calculate);
+    });
+
+    document.getElementById("itemRows").appendChild(row);
+    calculate();
+}
+
+function removeItem(button) {
+    button.closest("tr").remove();
+    calculate();
+}
+
+function getItems() {
+    return [...document.querySelectorAll("#itemRows tr")].map(row => {
+        const description = row.querySelector(".item-name").value;
+        const quantity = Math.max(0, Number(row.querySelector(".item-quantity").value) || 0);
+        const price = Math.max(0, Number(row.querySelector(".item-price").value) || 0);
+
+        return {
+            description,
+            quantity,
+            price,
+            amount:quantity * price
+        };
+    });
+}
+
+/* ==========================================
+   CALCULATIONS
+========================================== */
+
+function calculate() {
+    const rows = document.querySelectorAll("#itemRows tr");
+
+    let subtotal = 0;
+
+    rows.forEach(row => {
+        const quantity = Math.max(0, Number(row.querySelector(".item-quantity").value) || 0);
+        const price = Math.max(0, Number(row.querySelector(".item-price").value) || 0);
+
+        const amount = quantity * price;
+        subtotal += amount;
+
+        row.querySelector(".item-amount").textContent = money(amount);
+    });
+
+    const requestedDiscount = Math.max(0, Number(document.getElementById("discount").value) || 0);
+    const discount = Math.min(requestedDiscount, subtotal);
+
+    const taxable = subtotal - discount;
+    const gstRate = Number(document.getElementById("gstRate").value);
+    const gst = taxable * gstRate / 100;
+    const total = taxable + gst;
+
+    document.getElementById("subtotal").textContent = money(subtotal);
+    document.getElementById("discountTotal").textContent = money(discount);
+    document.getElementById("taxable").textContent = money(taxable);
+    document.getElementById("gstTotal").textContent = money(gst);
+    document.getElementById("grandTotal").textContent = money(total);
+
+    return {subtotal,discount,taxable,gst,total,gstRate};
+}
+
+/* ==========================================
+   FORM DATA
+========================================== */
+
+function getFormData() {
+    const totals = calculate();
+
+    return {
+        id:editingId || crypto.randomUUID(),
+        number:document.getElementById("invoiceNumber").value.trim(),
+        date:document.getElementById("invoiceDate").value,
+
+        business:{
+            name:document.getElementById("businessName").value.trim(),
+            address:document.getElementById("businessAddress").value.trim(),
+            gst:document.getElementById("businessGST").value.trim(),
+            email:document.getElementById("businessEmail").value.trim()
+        },
+
+        customer:{
+            name:document.getElementById("customerName").value.trim(),
+            address:document.getElementById("customerAddress").value.trim(),
+            gst:document.getElementById("customerGST").value.trim(),
+            email:document.getElementById("customerEmail").value.trim()
+        },
+
+        items:getItems(),
+        totals,
+        notes:document.getElementById("notes").value,
+        updatedAt:new Date().toISOString()
+    };
+}
+
+function fillForm(data) {
+    editingId = data.id;
+
+    document.getElementById("invoiceNumber").value = data.number;
+    document.getElementById("invoiceDate").value = data.date;
+
+    document.getElementById("businessName").value = data.business.name;
+    document.getElementById("businessAddress").value = data.business.address;
+    document.getElementById("businessGST").value = data.business.gst;
+    document.getElementById("businessEmail").value = data.business.email;
+
+    document.getElementById("customerName").value = data.customer.name;
+    document.getElementById("customerAddress").value = data.customer.address;
+    document.getElementById("customerGST").value = data.customer.gst;
+    document.getElementById("customerEmail").value = data.customer.email;
+
+    document.getElementById("gstRate").value = data.totals.gstRate;
+    document.getElementById("discount").value = data.totals.discount;
+    document.getElementById("notes").value = data.notes;
+
+    document.getElementById("itemRows").innerHTML = "";
+
+    data.items.forEach(item => {
+        addItem(item.description,item.quantity,item.price);
+    });
+
+    if(data.items.length === 0) addItem();
+
+    calculate();
+}
+
+/* ==========================================
+   NEW INVOICE
+========================================== */
+
+function nextInvoiceNumber() {
+    return "QB-" + new Date().getFullYear() + "-" +
+        String(Date.now()).slice(-6);
+}
+
+function newInvoice() {
+    editingId = null;
+
+    const ids = [
+        "invoiceNumber","invoiceDate",
+        "businessName","businessAddress","businessGST",
+        "businessEmail","customerName","customerAddress",
+        "customerGST","customerEmail","discount","notes"
+    ];
+
+    ids.forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    document.getElementById("invoiceNumber").value = nextInvoiceNumber();
+    document.getElementById("invoiceDate").value =
+        new Date().toISOString().slice(0,10);
+
+    document.getElementById("discount").value = 0;
+    document.getElementById("gstRate").value = 18;
+    document.getElementById("itemRows").innerHTML = "";
+
+    addItem();
+    openPage("invoice");
+}
+
+/* ==========================================
+   SAVE INVOICE
+========================================== */
+
+function saveInvoice() {
+    const data = getFormData();
+
+    if(!data.number) {
+        notify("Please enter an invoice number.");
+        return;
+    }
+
+    if(!data.business.name) {
+        notify("Please enter your business name.");
+        return;
+    }
+
+    if(!data.customer.name) {
+        notify("Please enter the customer name.");
+        return;
+    }
+
+    if(data.items.length === 0 ||
+       !data.items.some(item => item.description.trim() && item.quantity > 0)) {
+        notify("Please add at least one valid product.");
+        return;
+    }
+
+    const duplicate = invoices.find(invoice =>
+        invoice.number.toLowerCase() === data.number.toLowerCase() &&
+        invoice.id !== data.id
+    );
+
+    if(duplicate) {
+        notify("That invoice number already exists.");
+        return;
+    }
+
+    const index = invoices.findIndex(invoice => invoice.id === data.id);
+
+    if(index >= 0) {
+        invoices[index] = data;
+    } else {
+        invoices.unshift(data);
+    }
+
+    saveDatabase();
+    notify("Invoice saved successfully!");
+    renderDashboard();
+    renderHistory();
+}
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+function renderDashboard() {
+    const count = invoices.length;
+
+    const revenue = invoices.reduce((sum, invoice) => {
+        return sum + Number(invoice.totals.total || 0);
+    },0);
+
+    document.getElementById("statInvoices").textContent = count;
+    document.getElementById("statRevenue").textContent = money(revenue);
+    document.getElementById("statAverage").textContent =
+        money(count ? revenue / count : 0);
+
+    document.getElementById("statLast").textContent =
+        invoices.length ? invoices[0].number : "None";
+
+    document.getElementById("quickSaved").textContent = count;
+
+    const recent = invoices.slice(0,5);
+
+    if(!recent.length) {
+        document.getElementById("recentInvoices").innerHTML =
+            '<div class="empty">No invoices yet. Create your first invoice!</div>';
+        return;
+    }
+
+    document.getElementById("recentInvoices").innerHTML = `
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${recent.map(invoice => `
+                    <tr>
+                        <td>${escapeHTML(invoice.number)}</td>
+                        <td>${escapeHTML(invoice.customer.name)}</td>
+                        <td>${escapeHTML(invoice.date)}</td>
+                        <td>${money(invoice.totals.total)}</td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+        </div>
+    `;
+}
+
+/* ==========================================
+   INVOICE HISTORY
+========================================== */
+
+function renderHistory() {
+    const query = document.getElementById("historySearch").value.toLowerCase();
+
+    const filtered = invoices.filter(invoice => {
+        return invoice.number.toLowerCase().includes(query) ||
+            invoice.customer.name.toLowerCase().includes(query);
+    });
+
+    if(!filtered.length) {
+        document.getElementById("historyList").innerHTML =
+            '<div class="empty">No matching invoices found.</div>';
+        return;
+    }
+
+    document.getElementById("historyList").innerHTML = `
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${filtered.map(invoice => `
+                    <tr>
+                        <td>${escapeHTML(invoice.number)}</td>
+                        <td>${escapeHTML(invoice.customer.name)}</td>
+                        <td>${escapeHTML(invoice.date)}</td>
+                        <td>${money(invoice.totals.total)}</td>
+                        <td>
+                            <button class="secondary" onclick="editInvoice('${invoice.id}')">Edit</button>
+                            <button class="remove" onclick="deleteInvoice('${invoice.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+        </div>
+    `;
+}
+
+function editInvoice(id) {
+    const invoice = invoices.find(item => item.id === id);
+    if(!invoice) return;
+
+    fillForm(invoice);
+    openPage("invoice");
+}
+
+function deleteInvoice(id) {
+    if(!confirm("Delete this invoice permanently?")) return;
+
+    invoices = invoices.filter(invoice => invoice.id !== id);
+    saveDatabase();
+    renderHistory();
+    renderDashboard();
+    notify("Invoice deleted.");
+}
+
+/* ==========================================
+   PRINT AND PDF
+========================================== */
+
+function printInvoice() {
+    const data = getFormData();
+
+    if(!data.business.name || !data.customer.name) {
+        notify("Enter business and customer details first.");
+        return;
+    }
+
+    if(!data.items.length || !data.items.some(item => item.description.trim() && item.quantity > 0)) {
+        notify("Add at least one valid product.");
+        return;
+    }
+
+    window.print();
+}
+
+/* ==========================================
+   BACKUP AND RESTORE
+========================================== */
+
+function exportBackup() {
+    const blob = new Blob(
+        [JSON.stringify(invoices,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "quickbill-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+    notify("Backup exported.");
+}
+
+function importBackup(event) {
+    const file = event.target.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        try {
+            const data = JSON.parse(reader.result);
+
+            if(!Array.isArray(data) ||
+               !data.every(item =>
+                   item &&
+                   typeof item.id === "string" &&
+                   typeof item.number === "string" &&
+                   item.business &&
+                   item.customer &&
+                   Array.isArray(item.items) &&
+                   item.totals
+               )) {
+                throw new Error("Invalid backup");
+            }
+
+            if(!confirm("Replace current invoice history with this backup?")) return;
+
+            invoices = data;
+            saveDatabase();
+            renderDashboard();
+            renderHistory();
+            notify("Backup imported successfully.");
+        } catch {
+            notify("Invalid backup file.");
+        }
+
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+}
+
+function clearHistory() {
+    if(!confirm("Are you sure? This cannot be undone unless you have a backup.")) return;
+
+    invoices = [];
+    saveDatabase();
+    renderDashboard();
+    renderHistory();
+    notify("Invoice history cleared.");
+}
+
+/* ==========================================
+   THEME
+========================================== */
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const light = document.body.classList.contains("light");
+
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({light}));
+}
+
+function loadSettings() {
+    try {
+        const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+        if(settings.light) document.body.classList.add("light");
+    } catch {
+        // Use default theme.
+    }
+}
+
+/* ==========================================
+   APPLICATION STARTUP
+========================================== */
+
+function startApplication() {
+    loadSettings();
+    renderDashboard();
+    renderHistory();
+    newInvoice();
+    openPage("dashboard");
+
+    console.log("QuickBill Pro X initialized.");
+}
+
+startApplication();
+
+</script>
+
+</body>
+</html>
+</p></div></strong></div></p></section></div></button></div></strong></div></option></div></th></div></h3></span></div></p></div></small></div></h1>
